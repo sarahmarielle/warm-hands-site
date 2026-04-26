@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm Hands, Warm Hearts | Shirley & Mara</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C49B5A;
+  --black: #0B0B0B;
+  --cream: #F0E8D8;
+  --brown-dark: #2C1F0A;
+  --gold-light: #F5EDD8;
+  --gold-muted: #7A6040;
+  --warm-white: #FDFAF5;
+  --red-accent: #B85C52;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--brown-dark);
+  background: var(--warm-white);
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(253, 250, 245, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(196, 155, 90, 0.15);
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-brand span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 60px;
+}
+
+.hero-right {
+  background: var(--gold-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://images.unsplash.com/photo-1617330411349-efaf3a908e4b?w=800&q=80') center/cover no-repeat;
+  opacity: 0.25;
+}
+
+.hero-right-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(253, 250, 245, 0.92);
+  border: 1px solid rgba(196, 155, 90, 0.3);
+  padding: 40px;
+  border-radius: 2px;
+}
+
+.eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--brown-dark);
+  margin-bottom: 28px;
+}
+
+.hero-left p {
+  font-size: 15px;
+  color: var(--gold-muted);
+  max-width: 480px;
+  margin-bottom: 16px;
+  line-height: 1.85;
+}
+
+.hero-left p strong {
+  color: var(--brown-dark);
+  font-weight: 500;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--warm-white);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 12px;
+  margin-right: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--gold-muted); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--brown-dark);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 36px;
+  text-decoration: none;
+  border: 1px solid var(--brown-dark);
+  border-radius: 2px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-outline:hover { background: var(--brown-dark); color: var(--cream); }
+
+.hero-cta { margin-top: 32px; }
+
+.hero-note {
+  font-size: 13px;
+  color: var(--gold-muted);
+  margin-top: 16px;
+}
+
+.hero-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--brown-dark);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.hero-quote-attr {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+/* WHY SECTION */
+.why-section {
+  padding: 100px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.why-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--brown-dark);
+  margin-bottom: 28px;
+}
+
+.why-left p {
+  color: var(--gold-muted);
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.why-list {
+  list-style: none;
+  margin: 24px 0;
+}
+
+.why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--brown-dark);
+  border-bottom: 1px solid rgba(196, 155, 90, 0.12);
+}
+
+.why-list li:last-child { border-bottom: none; }
+
+.why-list .check {
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.why-list .check::after {
+  content: '✓';
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.why-right-card {
+  background: var(--gold-light);
+  border: 1px solid rgba(196, 155, 90, 0.2);
+  padding: 40px;
+  border-radius: 2px;
+}
+
+.why-right-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 20px;
+}
+
+.why-right-card p {
+  font-size: 14px;
+  color: var(--gold-muted);
+  margin-bottom: 14px;
+  line-height: 1.8;
+}
+
+.why-caption {
+  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--gold-muted);
+}
+
+/* HOW IT WORKS */
+.how-section {
+  background: var(--gold-light);
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.how-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 12px;
+}
+
+.how-section .sub {
+  font-size: 14px;
+  color: var(--gold-muted);
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.how-card {
+  background: var(--warm-white);
+  border: 1px solid rgba(196, 155, 90, 0.15);
+  padding: 40px 32px;
+  border-radius: 2px;
+  text-align: left;
+}
+
+.how-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 14px;
+}
+
+.how-card p {
+  font-size: 13px;
+  color: var(--gold-muted);
+  line-height: 1.8;
+}
+
+/* SPONSORSHIP TIERS */
+.tiers-section {
+  padding: 100px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tiers-section .section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tiers-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 12px;
+}
+
+.tiers-section .sub {
+  font-size: 14px;
+  color: var(--gold-muted);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.tier-card {
+  border: 1px solid rgba(196, 155, 90, 0.2);
+  border-radius: 2px;
+  padding: 40px 32px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(44, 31, 10, 0.08);
+}
+
+.tier-card.featured {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.tier-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--gold);
+  color: white;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 0 2px 0 2px;
+}
+
+.tier-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 6px;
+}
+
+.tier-desc {
+  font-size: 13px;
+  color: var(--gold-muted);
+  margin-bottom: 28px;
+}
+
+.tier-features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.tier-features li {
+  font-size: 13px;
+  color: var(--brown-dark);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(196, 155, 90, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tier-features li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.tier-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--brown-dark);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.tier-price span {
+  font-size: 22px;
+  vertical-align: super;
+  margin-right: 4px;
+}
+
+/* WAYS TO PARTICIPATE */
+.ways-section {
+  background: var(--cream);
+  padding: 100px 60px;
+}
+
+.ways-section .section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.ways-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 12px;
+}
+
+.ways-section .sub {
+  font-size: 14px;
+  color: var(--gold-muted);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.ways-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ways-card {
+  background: var(--warm-white);
+  border: 1px solid rgba(196, 155, 90, 0.15);
+  border-radius: 2px;
+  padding: 32px 24px;
+}
+
+.ways-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 12px;
+}
+
+.ways-card p {
+  font-size: 13px;
+  color: var(--gold-muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.ways-card .note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 20px;
+}
+
+/* IMPACT */
+.impact-section {
+  padding: 100px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.impact-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 20px;
+}
+
+.impact-left p {
+  font-size: 15px;
+  color: var(--gold-muted);
+  margin-bottom: 14px;
+  line-height: 1.85;
+}
+
+.stats-row {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.stat {
+  text-align: left;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gold-muted);
+  letter-spacing: 0.05em;
+}
+
+.impact-right-card {
+  background: var(--gold-light);
+  border: 1px solid rgba(196, 155, 90, 0.2);
+  padding: 40px;
+  border-radius: 2px;
+}
+
+.impact-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--brown-dark);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.impact-quote-attr {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+/* STORY */
+.story-section {
+  background: var(--gold-light);
+  padding: 100px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.story-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 28px;
+}
+
+.story-left p {
+  font-size: 15px;
+  color: var(--gold-muted);
+  margin-bottom: 16px;
+  line-height: 1.85;
+}
+
+.story-pull {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1.55;
+  margin: 32px 0;
+}
+
+.story-right-card {
+  background: var(--warm-white);
+  border: 1px solid rgba(196, 155, 90, 0.15);
+  padding: 36px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.story-right-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 16px;
+}
+
+.diff-list {
+  list-style: none;
+}
+
+.diff-list li {
+  font-size: 13px;
+  color: var(--gold-muted);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(196, 155, 90, 0.12);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.7;
+}
+
+.diff-list li:last-child { border-bottom: none; }
+
+.diff-list .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.story-caption {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gold-muted);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* PARTNERSHIP */
+.partner-section {
+  padding: 100px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.partner-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  color: var(--brown-dark);
+  margin-bottom: 20px;
+}
+
+.partner-left p {
+  font-size: 15px;
+  color: var(--gold-muted);
+  margin-bottom: 14px;
+  line-height: 1.85;
+}
+
+.partner-list {
+  list-style: none;
+  margin: 24px 0 32px;
+}
+
+.partner-list li {
+  font-size: 13px;
+  color: var(--brown-dark);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(196, 155, 90, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.partner-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.partner-right-card {
+  background: var(--gold-light);
+  border: 1px solid rgba(196, 155, 90, 0.2);
+  padding: 40px;
+  border-radius: 2px;
+}
+
+.partner-right-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 16px;
+}
+
+.partner-right-card .quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--gold-muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.partner-right-card .attr {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+.partner-note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--gold-muted);
+  font-style: italic;
+}
+
+/* FORM SECTION */
+.form-section {
+  background: var(--black);
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.form-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+
+.form-section .sub {
+  font-size: 14px;
+  color: var(--gold-muted);
+  max-width: 540px;
+  margin: 0 auto 48px;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(245, 237, 216, 0.06);
+  border: 1px solid rgba(196, 155, 90, 0.2);
+  border-radius: 2px;
+  padding: 48px;
+  text-align: left;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(253, 250, 245, 0.06);
+  border: 1px solid rgba(196, 155, 90, 0.25);
+  border-radius: 2px;
+  padding: 14px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--gold-muted); opacity: 0.6; }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6040' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px;
+  cursor: pointer;
+}
+
+.form-group select option { background: #1a1208; }
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--gold);
+}
+
+.form-checkbox label {
+  font-size: 13px;
+  color: var(--gold-muted);
+  line-height: 1.6;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--gold-muted);
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+/* FAQ */
+.faq-section {
+  background: var(--gold-light);
+  padding: 100px 60px;
+}
+
+.faq-section .section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.faq-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  color: var(--brown-dark);
+}
+
+.faq-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(196, 155, 90, 0.2);
+}
+
+.faq-item:first-child { border-top: 1px solid rgba(196, 155, 90, 0.2); }
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--brown-dark);
+}
+
+.faq-q .arrow {
+  font-size: 18px;
+  color: var(--gold);
+  transition: transform 0.2s;
+  font-style: normal;
+}
+
+.faq-item.open .arrow { transform: rotate(180deg); }
+
+.faq-a {
+  font-size: 14px;
+  color: var(--gold-muted);
+  line-height: 1.85;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-a {
+  max-height: 200px;
+  padding-bottom: 24px;
+}
+
+/* CTA FOOTER */
+.cta-footer {
+  background: var(--black);
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.cta-footer .eyebrow { color: var(--gold); margin-bottom: 20px; }
+
+.cta-footer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 24px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-footer p {
+  font-size: 15px;
+  color: var(--gold-muted);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+.cta-footer .btn-primary {
+  margin-right: 16px;
+  background: var(--gold);
+}
+
+.cta-footer .btn-outline {
+  border-color: rgba(196, 155, 90, 0.4);
+  color: var(--cream);
+}
+
+.cta-footer .btn-outline:hover {
+  background: rgba(196, 155, 90, 0.15);
+  color: var(--cream);
+}
+
+/* SITE FOOTER */
+footer {
+  background: #0f0a04;
+  padding: 48px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(196, 155, 90, 0.1);
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.footer-brand span { color: var(--gold); }
+
+.footer-sub {
+  font-size: 12px;
+  color: var(--gold-muted);
+  margin-top: 6px;
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-note {
+  font-size: 12px;
+  color: var(--gold-muted);
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate { opacity: 0; }
+.animate.visible { animation: fadeUp 0.6s ease forwards; }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 100px 24px 60px; }
+  .hero-right { padding: 40px 24px; min-height: 300px; }
+
+  .why-section, .impact-section, .story-section, .partner-section {
+    grid-template-columns: 1fr;
+    padding: 60px 24px;
+    gap: 40px;
+  }
+
+  .how-section { padding: 60px 24px; }
+  .how-grid { grid-template-columns: 1fr; }
+
+  .tiers-section { padding: 60px 24px; }
+  .tiers-grid { grid-template-columns: 1fr; }
+
+  .ways-section { padding: 60px 24px; }
+  .ways-grid { grid-template-columns: 1fr 1fr; }
+
+  .form-section { padding: 60px 24px; }
+  .form-container { padding: 32px 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+
+  .faq-section { padding: 60px 24px; }
+  .cta-footer { padding: 60px 24px; }
+
+  footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  .footer-right { text-align: center; }
+  .footer-right .footer-note { margin: 0 auto; }
+
+  .stats-row { flex-wrap: wrap; gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Shirley <span>&</span> Mara</a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Beanies</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#ways">Ways to Give</a></li>
+    <li><a href="#sponsor">Sponsor Now</a></li>
+    <li><a href="#partner">Partners</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow animate">Warm Hands, Warm Hearts</div>
+    <h1 class="animate" style="animation-delay:0.1s">Sponsor a handmade beanie. Wrap a woman or child in dignity.</h1>
+    <p class="animate" style="animation-delay:0.2s">Every Shirley & Mara beanie is handmade with a name, a story, and a prayer stitched in. Your sponsorship places that warmth on the heads of women and children in shelters, safe houses, and families rebuilding after crisis.</p>
+    <p class="animate" style="animation-delay:0.25s"><strong>This is more than a hat. It is a reminder: you are seen. You are held. You are not alone.</strong></p>
+    <div class="hero-cta animate" style="animation-delay:0.3s">
+      <a href="#sponsor" class="btn-primary">Sponsor beanies</a>
+      <a href="#story" class="btn-outline">Meet the vision</a>
+    </div>
+    <p class="hero-note animate" style="animation-delay:0.35s">Average sponsorship: <strong>$30–$90</strong> helps place intentional, handmade warmth on multiple heads this season.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-card animate" style="animation-delay:0.4s">
+      <p class="hero-quote">"When I put my beanie on, I felt like someone had been thinking about me the whole time. I kept it on all day."</p>
+      <p class="hero-quote-attr">— Recipient, women's shelter partner</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BEANIES -->
+<section id="why" style="padding: 100px 0;">
+  <div class="why-section">
+    <div class="why-left">
+      <div class="eyebrow">Why Handmade Beanies?</div>
+      <h2>Warmth that says, "You matter."</h2>
+      <p>In seasons of crisis, people often lose more than housing or stability — they lose a sense of dignity, identity, and safety. A handmade beanie cannot fix everything, but it can <strong>interrupt the cold</strong> with something soft, personal, and intentional.</p>
+      <p>Every Shirley & Mara beanie is made by hand — no mass production, no anonymous tags. Just a simple, beautiful reminder that someone chose to sit down, stitch by stitch, and cover another's head with care.</p>
+      <ul class="why-list">
+        <li><span class="check"></span>Women in shelters receiving warmth that feels like a gift, not a leftover.</li>
+        <li><span class="check"></span>Children in safe houses carrying a tangible reminder of safety into new chapters.</li>
+        <li><span class="check"></span>Families rebuilding after crisis knowing someone is rooting for their future.</li>
+      </ul>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-muted);font-size:16px;">When you sponsor beanies, you are not just filling a need — you are helping restore a sense of belovedness and belonging.</p>
+    </div>
+    <div class="why-right-card">
+      <h3>Personal. Intentional. Compassionate.</h3>
+      <p>No two beanies are exactly alike. Each one is prayed over, crafted with care, and delivered through trusted partners who walk closely with women and children in vulnerable seasons.</p>
+      <p style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;">Your sponsorship keeps this work sustainable and deeply human.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW SPONSORING WORKS -->
+<section class="how-section" id="how">
+  <div class="eyebrow">How Sponsoring Works</div>
+  <h2>You give. We stitch. Together, we wrap someone in hope.</h2>
+  <p class="sub">Your sponsorship covers materials, time, and delivery so every beanie can be offered freely, without condition or expectation.</p>
+  <div class="how-grid">
+    <div class="how-card">
+      <h3>1. Choose your impact</h3>
+      <p>Sponsor a set number of beanies or give a custom amount. You can honor someone you love or simply give from your heart.</p>
+    </div>
+    <div class="how-card">
+      <h3>2. We handcraft & deliver</h3>
+      <p>Each beanie is handmade and then placed through a partner organization that knows the stories and needs behind every face.</p>
+    </div>
+    <div class="how-card">
+      <h3>3. Legacy, not just charity</h3>
+      <p>We steward every dollar with care so your kindness becomes part of a longer story of healing, not a one-time transaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORSHIP TIERS -->
+<section class="tiers-section" id="sponsor">
+  <div class="section-header">
+    <div class="eyebrow">Sponsor Beanies</div>
+    <h2>Choose the warmth you would like to send.</h2>
+    <p class="sub">Every contribution — large or small — helps us keep saying yes to the next woman, the next child, the next family rebuilding after crisis.</p>
+  </div>
+  <div class="tiers-grid">
+    <div class="tier-card">
+      <div class="tier-name">One Pair of Hands</div>
+      <div class="tier-desc">A beautiful way to honor one woman or child.</div>
+      <ul class="tier-features">
+        <li>Sponsors approximately 1–2 handmade beanies</li>
+        <li>Helps cover materials & thoughtful packaging</li>
+        <li>Perfect first step into the Warm Hands story</li>
+      </ul>
+      <div class="tier-price"><span>$</span>30</div>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Sponsor this</a>
+    </div>
+    <div class="tier-card featured">
+      <div class="tier-ribbon">Most Chosen</div>
+      <div class="tier-name">Circle of Care</div>
+      <div class="tier-desc">Our most common sponsorship level.</div>
+      <ul class="tier-features">
+        <li>Sponsors approximately 3–5 handmade beanies</li>
+        <li>Supports multiple women and children in one shelter</li>
+        <li>Helps us respond quickly when new needs arise</li>
+      </ul>
+      <div class="tier-price"><span>$</span>75</div>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Sponsor this</a>
+    </div>
+    <div class="tier-card">
+      <div class="tier-ribbon" style="background:var(--brown-dark);">Deep Impact</div>
+      <div class="tier-name">Legacy of Warmth</div>
+      <div class="tier-desc">For those ready to leave a lasting mark of kindness.</div>
+      <ul class="tier-features">
+        <li>Sponsors approximately 7–10 handmade beanies</li>
+        <li>Blesses an entire group or family cluster</li>
+        <li>Deeply fuels the longevity of this initiative</li>
+      </ul>
+      <div class="tier-price"><span>$</span>150</div>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Sponsor this</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:13px;color:var(--gold-muted);">Prefer a different amount? Note your custom amount in the form below and we will work with you.</p>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-section" id="impact">
+  <div class="impact-left">
+    <div class="eyebrow">Impact That Feels Personal</div>
+    <h2>Small numbers. Deep stories.</h2>
+    <p>Warm Hands, Warm Hearts is intentionally small and slow. We track impact not just in how many beanies are made, but in the stories that come back from the women and children who receive them.</p>
+    <p>Here is a glimpse of what your partnership makes possible:</p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">handmade beanies gifted to women and children in crisis</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">shelters and community partners receiving seasonal deliveries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">1</div>
+        <div class="stat-label">simple promise: every beanie made and delivered with care</div>
+      </div>
+    </div>
+  </div>
+  <div class="impact-right-card">
+    <p class="impact-quote">"One of our guests hugged her beanie to her chest and said, 'I can't remember the last time someone made something just for me.' The note inside meant as much as the warmth."</p>
+    <p class="impact-quote-attr">— Staff member, women's shelter partner</p>
+  </div>
+</section>
+
+<!-- WAYS TO GIVE -->
+<section class="ways-section" id="ways">
+  <div class="section-header">
+    <div class="eyebrow">Ways to Be Part of This</div>
+    <h2>Your kindness can travel farther than you think.</h2>
+    <p class="sub">Whether you give financially, send materials, open a door through your organization, or simply share the story — there is a meaningful way for you to participate.</p>
+  </div>
+  <div class="ways-grid">
+    <div class="ways-card">
+      <h3>Sponsor beanies</h3>
+      <p>Cover the cost of yarn, materials, and delivery for one or more handmade beanies.</p>
+      <p class="note">Suggested gifts: $30 sponsors 1 · $75 sponsors 5 · $150 sponsors 10+</p>
+      <a href="#contact" class="btn-primary" style="font-size:11px;padding:12px 24px;">Sponsor now</a>
+    </div>
+    <div class="ways-card">
+      <h3>Donate materials</h3>
+      <p>Send soft, high-quality yarn and other supplies so more beanies can be created throughout the year.</p>
+      <p class="note">Ideal: wool or wool-blend, acrylic for sensitive skin, gentle non-itchy textures in warm tones.</p>
+      <a href="#contact" class="btn-outline" style="font-size:11px;padding:11px 24px;">Request mailing address</a>
+    </div>
+    <div class="ways-card">
+      <h3>Partner as a shelter</h3>
+      <p>If you serve women, children, or families in crisis, we would love to come alongside you with thoughtful, seasonal deliveries.</p>
+      <p class="note">We prioritize smaller, relationship-driven partnerships.</p>
+      <a href="#partner" class="btn-primary" style="font-size:11px;padding:12px 24px;">Explore partnership</a>
+    </div>
+    <div class="ways-card">
+      <h3>Share the story</h3>
+      <p>Sometimes the most powerful gift is helping this quiet work reach someone who needs to hear about it.</p>
+      <p class="note">Share this page with a friend, a small group, or an organization that cares about women and children.</p>
+      <a href="#" class="btn-outline" onclick="navigator.clipboard.writeText(window.location.href);this.textContent='Copied!';return false;" style="font-size:11px;padding:11px 24px;">Copy share link</a>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section" id="story">
+  <div class="story-left">
+    <div class="eyebrow">The Story Behind the Stitches</div>
+    <h2>A quiet legacy of warmth, carried forward one beanie at a time.</h2>
+    <p>Shirley and Mara were women who loved in small, faithful ways — through a hot meal, a phone call at just the right time, a coat pressed into someone's hands when winter came early.</p>
+    <p>When they passed, there was a longing to honor them in a way that felt like them: personal, intentional, and quietly generous. Not a campaign. Not a brand. Just one small, human act repeated again and again.</p>
+    <p>Warm Hands, Warm Hearts began as a handful of beanies knit in the evenings and dropped off quietly at local shelters. Today, with the help of sponsors and partners, we are able to place more of these handmade reminders of care into the hands of women and children who need them most.</p>
+    <p class="story-pull">"You are worth something soft. You are worth being remembered. Your story is still being written."</p>
+    <a href="#sponsor" class="btn-primary">Sponsor beanies now</a>
+  </div>
+  <div class="story-right">
+    <div class="story-right-card">
+      <h3>What makes a Warm Hands beanie different?</h3>
+      <ul class="diff-list">
+        <li><span class="dot"></span>Each beanie is hand-knit or hand-crocheted — never mass-produced.</li>
+        <li><span class="dot"></span>Styles and colors are chosen with dignity in mind, not leftovers or cast-offs.</li>
+        <li><span class="dot"></span>Every beanie is attached to a small note that reads like a blessing, not a label.</li>
+        <li><span class="dot"></span>Deliveries are coordinated through shelters, safe houses, and community partners who know the women and children by name.</li>
+      </ul>
+      <p class="story-caption" style="margin-top:20px;">It is not about how many we can make. It is about making each one matter.</p>
+    </div>
+    <div class="impact-right-card" style="background:var(--warm-white);">
+      <p class="impact-quote">"My son wouldn't take his beanie off. He said it made him feel like he had a 'brave hat' for his first day at a new school."</p>
+      <p class="impact-quote-attr">— Mom of a child in a family rebuilding after crisis</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER SECTION -->
+<section class="partner-section" id="partner">
+  <div class="partner-left">
+    <div class="eyebrow">For Shelters & Community Partners</div>
+    <h2>Let us bring warmth into the stories you already hold.</h2>
+    <p>If you serve women and children through a shelter, safe house, outreach program, or community organization, we would be honored to explore a small-scale, relationship-based partnership.</p>
+    <ul class="partner-list">
+      <li>Seasonal deliveries timed to colder months or key moments in your programming.</li>
+      <li>Thoughtful size ranges and styles based on your community's needs.</li>
+      <li>A simple, low-lift process designed to support your existing work, not add to your load.</li>
+    </ul>
+    <a href="#contact" class="btn-primary">Start a conversation</a>
+  </div>
+  <div class="partner-right-card">
+    <h3>What partners say</h3>
+    <p class="quote">"The care in each beanie is obvious. Our guests can tell this wasn't an afterthought — it was made for them."</p>
+    <p class="attr">— Shelter staff member</p>
+    <p class="partner-note">We keep partnerships intentionally small so we can continue to listen well and respond personally.</p>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="form-section" id="contact">
+  <div class="eyebrow" style="color:var(--gold);">Ready to Join Us?</div>
+  <h2>Tell us how you would like to help.</h2>
+  <p class="sub">Fill out the short form and we will follow up with next steps — whether that is sharing giving details, mailing information for yarn donations, or setting up a partnership conversation.</p>
+  <div class="form-container">
+
+    <!-- SUCCESS STATE (hidden by default) -->
+    <div id="form-success" style="display:none;text-align:center;padding:40px 0;">
+      <div style="font-size:40px;margin-bottom:20px;">🧶</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--cream);margin-bottom:12px;">Thank you. We received your message.</h3>
+      <p style="font-size:14px;color:var(--gold-muted);line-height:1.8;">We will follow up personally — usually within 48 hours. Every message is read by a real person.</p>
+    </div>
+
+    <!-- ERROR STATE (hidden by default) -->
+    <div id="form-error" style="display:none;background:rgba(184,92,82,0.15);border:1px solid rgba(184,92,82,0.4);border-radius:2px;padding:16px;margin-bottom:20px;font-size:13px;color:#e8a09a;line-height:1.7;">
+      Something went wrong sending your message. Please try again, or email us directly at <span id="error-email" style="color:var(--gold);"></span>
+    </div>
+
+    <!-- FORM -->
+    <div id="form-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" placeholder="Your name" required>
+          <span class="field-error" id="err-name" style="display:none;font-size:12px;color:#e8a09a;margin-top:4px;">Please enter your name.</span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+          <span class="field-error" id="err-email" style="display:none;font-size:12px;color:#e8a09a;margin-top:4px;">Please enter a valid email.</span>
+        </div>
+        <div class="form-group full">
+          <label for="helpType">How would you like to help?</label>
+          <select id="helpType">
+            <option value="" disabled selected>Select one</option>
+            <option value="Sponsor beanies — $30 (One Pair of Hands)">Sponsor beanies — $30 (One Pair of Hands)</option>
+            <option value="Sponsor beanies — $75 (Circle of Care)">Sponsor beanies — $75 (Circle of Care)</option>
+            <option value="Sponsor beanies — $150 (Legacy of Warmth)">Sponsor beanies — $150 (Legacy of Warmth)</option>
+            <option value="Custom sponsorship amount">Custom sponsorship amount</option>
+            <option value="Donate yarn or materials">Donate yarn or materials</option>
+            <option value="Partner as a shelter or organization">Partner as a shelter or organization</option>
+            <option value="Share the story">Share the story</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" placeholder="Anything you would like us to know — custom amount, who you are honoring, questions..."></textarea>
+        </div>
+      </div>
+      <div class="form-checkbox">
+        <input type="checkbox" id="updates">
+        <label for="updates">I am happy to receive occasional updates about how beanies are being gifted. No spam, no mailing lists — just a human reply and brief impact notes when they come in.</label>
+      </div>
+      <button id="submit-btn" onclick="submitForm()" class="btn-primary" style="width:100%;text-align:center;font-size:13px;padding:18px;border:none;cursor:pointer;">
+        Send my message
+      </button>
+      <p class="form-note">100% of contributions go toward yarn, materials, and delivery. We will follow up personally — usually within 48 hours.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <h2>Frequently asked questions</h2>
+  </div>
+  <div class="faq-container">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is this a nonprofit organization?
+        <i class="arrow">⌄</i>
+      </button>
+      <div class="faq-a">Warm Hands, Warm Hearts is a small, personal give-back initiative, not a registered nonprofit. 100% of contributions go directly toward yarn, materials, and delivery costs. We operate on trust, transparency, and relationship — not bureaucracy.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I knit or crochet beanies myself and send them in?
+        <i class="arrow">⌄</i>
+      </button>
+      <div class="faq-a">Yes — we welcome handmade donations. Please reach out through the form first so we can share sizing, style, and mailing details. This ensures your work lands in the right hands with the care it deserves.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Where are the beanies given?
+        <i class="arrow">⌄</i>
+      </button>
+      <div class="faq-a">Beanies are placed through partner shelters, safe houses, and community organizations that serve women and children. We coordinate directly with staff who know the people in their care by name.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I choose who receives the beanies I sponsor?
+        <i class="arrow">⌄</i>
+      </button>
+      <div class="faq-a">You cannot choose a specific individual — but you can specify a type of recipient (a child, a family, a woman in a shelter) and we will do our best to honor that. Every beanie includes a note, and we will share what we can about how your gift was received.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How will I know my contribution is making a difference?
+        <i class="arrow">⌄</i>
+      </button>
+      <div class="faq-a">We share impact updates occasionally — a short note, a story, a photo when permitted. You will not be added to a newsletter unless you opt in. We respond personally to every sponsor who asks for an update.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FOOTER -->
+<section class="cta-footer">
+  <div class="eyebrow">Warm Hands, Warm Hearts</div>
+  <h2>Let your kindness become part of someone's survival story.</h2>
+  <p>Somewhere, a woman is gathering courage for the next step. A child is walking into an unfamiliar room. A family is rebuilding from the ground up. Your sponsorship helps wrap those moments in warmth, tenderness, and quiet strength.</p>
+  <a href="#sponsor" class="btn-primary">Sponsor beanies today</a>
+  <a href="#contact" class="btn-outline">Start a conversation</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-brand">Shirley <span>&</span> Mara | Warm Hands, Warm Hearts</div>
+    <div class="footer-sub">Handmade beanies for women and children in shelters, safe houses, and families rebuilding after crisis.</div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-note">Thank you for choosing to leave a legacy of warmth and dignity through your generosity.</div>
+  </div>
+</footer>
+
+<script>
+// ── FAQ toggle ────────────────────────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── Scroll animation ──────────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+// ── Form submission ───────────────────────────────────────────────────────
+async function submitForm() {
+  const fullName  = document.getElementById('fullName').value.trim();
+  const email     = document.getElementById('email').value.trim();
+  const helpType  = document.getElementById('helpType').value;
+  const message   = document.getElementById('message').value.trim();
+  const updates   = document.getElementById('updates').checked;
+
+  // Clear previous errors
+  document.getElementById('err-name').style.display  = 'none';
+  document.getElementById('err-email').style.display = 'none';
+  document.getElementById('form-error').style.display = 'none';
+
+  // Validate
+  let valid = true;
+  if (!fullName) {
+    document.getElementById('err-name').style.display = 'block';
+    valid = false;
+  }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailPattern.test(email)) {
+    document.getElementById('err-email').style.display = 'block';
+    valid = false;
+  }
+  if (!valid) return;
+
+  // Disable button and show loading state
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.7';
+
+  try {
+    const response = await fetch('/.netlify/functions/submit-form', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fullName, email, helpType, message, updates }),
+    });
+
+    if (response.ok) {
+      // Show success, hide form
+      document.getElementById('form-body').style.display    = 'none';
+      document.getElementById('form-success').style.display = 'block';
+      // Redirect to thank-you page after 2.5 seconds
+      setTimeout(() => { window.location.href = '/thank-you'; }, 2500);
+    } else {
+      throw new Error('Server error');
+    }
+  } catch (err) {
+    // Show error message
+    document.getElementById('form-error').style.display = 'block';
+    btn.disabled    = false;
+    btn.textContent = 'Send my message';
+    btn.style.opacity = '1';
+  }
+}
+
+// Allow Enter key to submit
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.activeElement.tagName !== 'TEXTAREA') {
+    submitForm();
+  }
+});
+</script>
+</body>
+</html>

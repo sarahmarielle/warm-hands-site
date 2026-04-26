@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | Warm Hands, Warm Hearts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background: #0B0B0B;
+  color: #F0E8D8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #C49B5A;
+  margin-bottom: 48px;
+}
+.icon {
+  font-size: 56px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.8s ease;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #F0E8D8;
+  max-width: 640px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+p {
+  font-size: 15px;
+  color: #7A6040;
+  max-width: 480px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.pull {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: #C49B5A;
+  max-width: 520px;
+  line-height: 1.6;
+  margin: 32px auto 40px;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.back-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7A6040;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196,155,90,0.3);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.back-link:hover { color: #C49B5A; border-color: #C49B5A; }
+.divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(196,155,90,0.3);
+  margin: 40px auto;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+  <div class="brand">Warm Hands, Warm Hearts</div>
+  <div class="icon">🧶</div>
+  <h1>Your message landed safely. Thank you.</h1>
+  <p>We received everything you sent. A real person will read it and follow up within 48 hours — with next steps, a mailing address, or just a warm reply.</p>
+  <div class="pull">"You are worth something soft. You are worth being remembered. Your story is still being written."</div>
+  <p style="font-size:13px;">This is what you just helped carry forward — one stitch, one person, one season at a time.</p>
+  <div class="divider"></div>
+  <a href="/" class="back-link">← Back to the main page</a>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup Instructions — Warm Hands Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C49B5A; --black: #0B0B0B; --cream: #F0E8D8;
+  --brown: #2C1F0A; --gold-light: #F5EDD8; --muted: #7A6040;
+  --green: #2d6a4f; --red: #8B2020;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 15px;
+  line-height: 1.8; color: #2C1F0A; background: #FDFAF5; }
+.page { max-width: 780px; margin: 0 auto; padding: 60px 32px 100px; }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 400;
+  color: var(--brown); margin-bottom: 8px; }
+.subtitle { font-size: 14px; color: var(--muted); margin-bottom: 48px; }
+.phase { margin-bottom: 56px; }
+.phase-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.phase h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px;
+  font-weight: 400; color: var(--brown); margin-bottom: 20px;
+  padding-bottom: 12px; border-bottom: 1px solid rgba(196,155,90,0.2); }
+.step { background: var(--gold-light); border: 1px solid rgba(196,155,90,0.2);
+  border-radius: 4px; padding: 24px 28px; margin-bottom: 16px; position: relative; }
+.step-num { position: absolute; top: 24px; right: 28px; font-family: 'Cormorant Garamond',serif;
+  font-size: 32px; font-weight: 300; color: rgba(196,155,90,0.3); line-height: 1; }
+.step h3 { font-size: 15px; font-weight: 500; color: var(--brown); margin-bottom: 10px; }
+.step p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 8px; }
+.step p:last-child { margin-bottom: 0; }
+.step strong { color: var(--brown); font-weight: 500; }
+code { background: rgba(44,31,10,0.08); border: 1px solid rgba(44,31,10,0.12);
+  border-radius: 3px; padding: 2px 7px; font-family: 'Courier New', monospace;
+  font-size: 13px; color: var(--brown); }
+.code-block { background: var(--brown); color: var(--cream); border-radius: 4px;
+  padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px;
+  line-height: 1.7; margin: 12px 0; overflow-x: auto; white-space: pre; }
+.note { background: rgba(196,155,90,0.12); border-left: 3px solid var(--gold);
+  padding: 14px 18px; border-radius: 0 4px 4px 0; margin: 12px 0;
+  font-size: 13px; color: var(--muted); }
+.warning { background: rgba(139,32,32,0.07); border-left: 3px solid var(--red);
+  padding: 14px 18px; border-radius: 0 4px 4px 0; margin: 12px 0;
+  font-size: 13px; color: #5a1a1a; }
+.done { background: rgba(45,106,79,0.08); border-left: 3px solid var(--green);
+  padding: 14px 18px; border-radius: 0 4px 4px 0; margin: 12px 0;
+  font-size: 13px; color: var(--green); }
+ol { padding-left: 20px; }
+ol li { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+ol li strong { color: var(--brown); }
+.env-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.env-table th { background: var(--brown); color: var(--cream); padding: 10px 14px;
+  text-align: left; font-weight: 500; letter-spacing: 0.05em; }
+.env-table td { padding: 10px 14px; border-bottom: 1px solid rgba(196,155,90,0.15);
+  vertical-align: top; }
+.env-table td:first-child { font-family: 'Courier New', monospace; font-size: 12px;
+  color: var(--brown); font-weight: 600; white-space: nowrap; }
+.env-table td:last-child { color: var(--muted); }
+.checklist { list-style: none; padding: 0; }
+.checklist li { padding: 8px 0; border-bottom: 1px solid rgba(196,155,90,0.1);
+  font-size: 14px; color: var(--muted); display: flex; gap: 10px; }
+.checklist li::before { content: '☐'; color: var(--gold); font-size: 16px; flex-shrink: 0; }
+.tag { display: inline-block; background: var(--gold); color: white; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px;
+  text-transform: uppercase; margin-left: 8px; vertical-align: middle; }
+.divider { height: 1px; background: rgba(196,155,90,0.2); margin: 48px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="subtitle" style="margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">Warm Hands, Warm Hearts</p>
+  <h1>Site Setup Instructions</h1>
+  <p class="subtitle">Follow these steps in order. No coding required. Estimated time: 45–60 minutes total.</p>
+
+  <!-- OVERVIEW -->
+  <div class="done">
+    <strong>What you are setting up:</strong> Your HTML page hosted free on Netlify → form posts to a Netlify function → function adds contact to Systeme.io + sends you a notification email via EmailJS.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-label">Phase 1 — One-time accounts</div>
+    <h2>Create your free accounts</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Create a free Netlify account</h3>
+      <ol>
+        <li>Go to <strong>netlify.com</strong> and click <strong>Sign up</strong></li>
+        <li>Sign up with your GitHub account (or email — either works)</li>
+        <li>You do not need to do anything else here yet</li>
+      </ol>
+      <div class="note">Netlify's free tier allows 125,000 function calls/month and 100GB bandwidth. More than enough for this charity site.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Create a free EmailJS account (for your notification emails)</h3>
+      <ol>
+        <li>Go to <strong>emailjs.com</strong> and click <strong>Sign Up Free</strong></li>
+        <li>Verify your email address</li>
+        <li>Once logged in, go to <strong>Email Services</strong> → <strong>Add New Service</strong></li>
+        <li>Choose <strong>Gmail</strong> (or whichever email you use)</li>
+        <li>Connect your email account and click <strong>Create Service</strong></li>
+        <li>Note down your <strong>Service ID</strong> (looks like: <code>service_abc123</code>)</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Create your EmailJS notification template</h3>
+      <ol>
+        <li>In EmailJS, go to <strong>Email Templates</strong> → <strong>Create New Template</strong></li>
+        <li>Set the <strong>Subject</strong> to: <code>New Warm Hands inquiry from {{from_name}}</code></li>
+        <li>Set the <strong>To Email</strong> to your email address</li>
+        <li>Paste this into the <strong>Content</strong> area:</li>
+      </ol>
+      <div class="code-block">New inquiry from: {{from_name}}
+Email: {{from_email}}
+How they want to help: {{help_type}}
+Wants updates: {{wants_updates}}
+
+Message:
+{{message}}</div>
+      <ol start="5">
+        <li>Click <strong>Save</strong></li>
+        <li>Note down your <strong>Template ID</strong> (looks like: <code>template_xyz789</code>)</li>
+        <li>Go to <strong>Account</strong> → note down your <strong>Public Key</strong></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Get your Systeme.io API key</h3>
+      <ol>
+        <li>Log into your Systeme.io account</li>
+        <li>Go to <strong>Settings</strong> (top right) → <strong>Public API key</strong></li>
+        <li>Copy your API key and keep it safe — do not share it with anyone</li>
+      </ol>
+      <div class="note">If you do not see the API key option, go to: <strong>systeme.io/dashboard/settings/api-keys</strong></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <h3>Create a tag in Systeme.io for form submissions</h3>
+      <ol>
+        <li>In Systeme.io, go to <strong>Contacts</strong> → <strong>Tags</strong></li>
+        <li>Create a new tag called exactly: <code>warm-hands-inquiry</code></li>
+        <li>This tag will be applied to everyone who submits the form</li>
+        <li>You can then use this tag to trigger automations (email sequences, notifications, etc.)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-label">Phase 2 — Upload your site</div>
+    <h2>Deploy to Netlify</h2>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <h3>Prepare your project folder</h3>
+      <p>The zip file you downloaded contains this folder structure:</p>
+      <div class="code-block">warm-hands-site/
+├── netlify/
+│   └── functions/
+│       └── submit-form.js    ← the backend logic
+├── public/
+│   ├── index.html            ← your main page
+│   └── thank-you.html        ← shown after form submit
+└── netlify.toml              ← Netlify configuration</div>
+      <div class="warning">Do not rename or move any of these files. The folder structure must stay exactly as shown.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <h3>Deploy to Netlify (drag and drop — no coding)</h3>
+      <ol>
+        <li>Log into <strong>netlify.com</strong></li>
+        <li>On your dashboard, you will see a box that says <strong>"Drag and drop your site folder here"</strong></li>
+        <li>Open your file explorer / Finder</li>
+        <li>Drag the entire <strong>warm-hands-site</strong> folder into that Netlify box</li>
+        <li>Netlify will upload and deploy it automatically — takes about 30 seconds</li>
+        <li>You will get a random URL like <code>https://warm-snail-abc123.netlify.app</code></li>
+      </ol>
+      <div class="note">You can change this URL to something nicer (like <code>warm-hands-hearts.netlify.app</code>) in Netlify Settings → Domain Management → Options → Edit site name.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-label">Phase 3 — Connect everything</div>
+    <h2>Add your secret keys to Netlify</h2>
+
+    <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">This is where you tell Netlify your API keys so the form can connect to Systeme.io and EmailJS. These are stored securely — they are never visible on your website.</p>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <h3>Add environment variables in Netlify</h3>
+      <ol>
+        <li>In Netlify, go to your site → <strong>Site Settings</strong> → <strong>Environment Variables</strong></li>
+        <li>Click <strong>Add a variable</strong> for each row in the table below</li>
+        <li>Type the variable name exactly as shown (copy-paste to avoid typos)</li>
+      </ol>
+      <table class="env-table">
+        <tr>
+          <th>Variable Name</th>
+          <th>Where to find the value</th>
+        </tr>
+        <tr>
+          <td>SYSTEME_API_KEY</td>
+          <td>Systeme.io → Settings → Public API key</td>
+        </tr>
+        <tr>
+          <td>EMAILJS_SERVICE_ID</td>
+          <td>EmailJS → Email Services → your service ID (e.g. service_abc123)</td>
+        </tr>
+        <tr>
+          <td>EMAILJS_TEMPLATE_ID</td>
+          <td>EmailJS → Email Templates → your template ID (e.g. template_xyz789)</td>
+        </tr>
+        <tr>
+          <td>EMAILJS_PUBLIC_KEY</td>
+          <td>EmailJS → Account → Public Key</td>
+        </tr>
+        <tr>
+          <td>NOTIFICATION_EMAIL</td>
+          <td>Your own email address (where you want to receive notifications)</td>
+        </tr>
+      </table>
+      <ol start="4">
+        <li>After adding all 5 variables, click <strong>Save</strong></li>
+        <li>Go to <strong>Deploys</strong> → <strong>Trigger deploy</strong> → <strong>Deploy site</strong> (this restarts the site with the new keys active)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 4 -->
+  <div class="phase">
+    <div class="phase-label">Phase 4 — Systeme.io automation</div>
+    <h2>Set up your email sequence trigger</h2>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <h3>Create an automation in Systeme.io</h3>
+      <p>Every time someone submits the form, they get tagged <code>warm-hands-inquiry</code> in Systeme.io. Set up an automation to send them your welcome/follow-up email sequence:</p>
+      <ol>
+        <li>In Systeme.io, go to <strong>Automations</strong> → <strong>Create</strong></li>
+        <li>Set the trigger to: <strong>Tag added</strong> → select <code>warm-hands-inquiry</code></li>
+        <li>Add an action: <strong>Send email</strong> → write your follow-up email</li>
+        <li>Optionally add a delay (e.g. send a second email 2 days later)</li>
+        <li>Save and activate the automation</li>
+      </ol>
+      <div class="note">This replaces the Systeme.io funnel form entirely. The logic runs outside Systeme.io (on Netlify) and feeds contacts directly into Systeme.io via the API.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 5 -->
+  <div class="phase">
+    <div class="phase-label">Phase 5 — Custom domain (optional)</div>
+    <h2>Connect your own domain</h2>
+
+    <div class="step">
+      <div class="step-num">10</div>
+      <h3>Point your domain to Netlify</h3>
+      <p>If you want the site at a custom domain (e.g. <code>warmhandshearts.com</code> or a subdomain of your existing site):</p>
+      <ol>
+        <li>In Netlify → <strong>Site Settings</strong> → <strong>Domain Management</strong> → <strong>Add custom domain</strong></li>
+        <li>Type your domain name and follow the DNS instructions Netlify provides</li>
+        <li>Netlify handles SSL (the padlock) automatically — free</li>
+      </ol>
+      <div class="note">If you do not have a domain yet, the free Netlify URL works fine. You can add a domain later without changing anything else.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FINAL CHECKLIST -->
+  <div class="phase">
+    <div class="phase-label">Final Check</div>
+    <h2>Test everything before going live</h2>
+
+    <div class="step">
+      <div class="step-num">✓</div>
+      <h3>Test checklist — do this in order</h3>
+      <ul class="checklist">
+        <li>Open your Netlify URL in a browser — page loads correctly</li>
+        <li>Fill in the form with your own name and email — click Send</li>
+        <li>You are redirected to the thank-you page</li>
+        <li>You receive a notification email at your inbox</li>
+        <li>In Systeme.io → Contacts — your test contact appears with the <code>warm-hands-inquiry</code> tag</li>
+        <li>Your automation triggered and the follow-up email was sent (check Sent folder)</li>
+        <li>Delete your test contact from Systeme.io after confirming</li>
+      </ul>
+    </div>
+
+    <div class="done" style="margin-top:24px;">
+      <strong>If all checkboxes pass:</strong> your site is live and fully connected. Share the Netlify URL wherever you promote the initiative.
+    </div>
+
+    <div class="warning" style="margin-top:16px;">
+      <strong>If the form does not work:</strong> Go to Netlify → Functions → submit-form → View logs. The error message will tell you exactly which step failed (usually a missing or mistyped environment variable).
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p style="font-size:13px;color:var(--muted);text-align:center;line-height:1.8;">Questions? Open a new Claude conversation and share the error message from the Netlify function logs — that is all that is needed to diagnose and fix any issue.</p>
+
+</div>
+</body>
+</html>
